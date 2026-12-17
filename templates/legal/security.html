@@ -1,0 +1,26 @@
+{% extends 'legal/legal_base.html' %}
+{% block title %}Product Security | {{ SITE_NAME }}{% endblock %}
+{% block heading %}Product Security{% endblock %}
+
+{% block body %}
+<p class="updated">Last updated: [DATE]</p>
+<p>The software and systems we build and manage hold your business data, so protecting it is part of every project.</p>
+
+<h2>Data in transit</h2>
+<p>Our websites and applications are served over HTTPS so information is encrypted between your browser and our servers.</p>
+
+<h2>Access control</h2>
+<p>Access to systems and client data is limited to the people who need it, using strong, unique passwords and two-step verification where available.</p>
+
+<h2>Secure development</h2>
+<p>We review code before release and keep frameworks and libraries up to date to close known vulnerabilities.</p>
+
+<h2>Backups and recovery</h2>
+<p>Client systems are backed up regularly and restore procedures are tested. [State your real schedule.]</p>
+
+<h2>Monitoring and incidents</h2>
+<p>We monitor systems for unusual activity. If an incident affects your data, we'll tell you promptly and explain what happened and what we're doing about it.</p>
+
+<h2>Reporting a vulnerability</h2>
+<p>If you think you've found a security problem in our website or software, please email <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>. We'll acknowledge your report within [X] business days.</p>
+{% endblock %}

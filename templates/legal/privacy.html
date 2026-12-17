@@ -1,0 +1,33 @@
+{% extends 'legal/legal_base.html' %}
+{% block title %}Privacy Policy | {{ SITE_NAME }}{% endblock %}
+{% block heading %}Privacy Policy{% endblock %}
+
+{% block body %}
+<p class="updated">Last updated: [DATE]</p>
+<p>This page explains what personal information {{ SITE_NAME }} collects through this website and what we do with it.</p>
+
+<h2>What we collect</h2>
+<ul>
+  <li><strong>What you send us:</strong> your name, email, phone number and message when you contact us by email, WhatsApp or a form.</li>
+  <li><strong>Technical data:</strong> your IP address, browser type and the pages you visit, recorded in our server logs.</li>
+  <li><strong>Your theme choice:</strong> light or dark mode is saved in your own browser. It isn't sent to us.</li>
+</ul>
+
+<h2>How we use it</h2>
+<p>To reply to you, deliver our services, keep the website secure and improve it.</p>
+
+<h2>Who we share it with</h2>
+<p>Only service providers that help us run the business, such as hosting and email providers. This site loads fonts from Google, which means Google receives your IP address when a page loads. We don't sell your information.</p>
+
+<h2>How long we keep it</h2>
+<p>Only as long as needed for the purposes above or as the law requires. [Fill in your real periods.]</p>
+
+<h2>Your rights</h2>
+<p>You can ask to see, correct or delete the information we hold about you. Email <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>.</p>
+
+<h2>Children</h2>
+<p>This website is not aimed at children.</p>
+
+<h2>Changes</h2>
+<p>If we change this policy, we'll update the date above.</p>
+{% endblock %}

@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <div data-aos="fade-up">
+      <h1>Software that runs your business. IT that keeps it running.</h1>
+      <p class="lead">{{ SITE_NAME }} builds custom software and looks after the IT behind it, so your team can get on with the work.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="#work">See our work</a>
+        <a class="btn btn-line" href="#contact">Book a free consultation</a>
+      </div>
+    </div>
+    <aside class="status" aria-label="Sample system status" data-aos="fade-left" data-aos-delay="150">
+      <div class="status-title">
+        <span id="today">{% now "l, j F Y" %}</span>
+      </div>
+      <ul>
+        {% for name, state in status_lines %}
+        <li><span>{{ name }}</span><span class="state">{{ state }}</span></li>
+        {% endfor %}
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="paths">
+  <div class="wrap">
+    <div class="section-head" data-aos="fade-up">
+      <h2>Two ways we help</h2>
+      <p>Most clients start with one and end up using both.</p>
+    </div>
+    <div class="paths">
+      <article class="path path-software" data-aos="fade-up">
+        <h3>Software we build for you</h3>
+        <p>Web apps, internal tools and customer portals designed around how your business actually works.</p>
+        <ul>
+          <li>Custom web and mobile applications</li>
+          <li>Business systems: inventory, billing, bookings</li>
+          <li>Integrations with the tools you already use</li>
+        </ul>
+      </article>
+      <article class="path path-it" data-aos="fade-up" data-aos-delay="150">
+        <h3>IT we look after for you</h3>
+        <p>A team on call, so problems get fixed before they slow anyone down.</p>
+        <ul>
+          <li>Support and troubleshooting</li>
+          <li>Networks, cloud and backups</li>
+          <li>Security and monitoring</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head" data-aos="fade-up">
+      <h2>Work we've delivered</h2>
+      <p>Real problems, real results.</p>
+    </div>
+    {% if projects %}
+    <div class="work-grid">
+      {% for p in projects %}
+      <article class="work" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
+        {% if p.cover_image %}<img src="{{ p.cover_image.url }}" alt="{{ p.title }}" loading="lazy">{% endif %}
+        <div class="work-body">
+          <div class="kind">{{ p.get_kind_display }}{% if p.client %}, {{ p.client }}{% endif %}</div>
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.summary }}</p>
+          {% if p.result %}<p class="result">{{ p.result }}</p>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty">No projects yet. Add one in the admin and tick "Featured" to show it here.</div>
+    {% endif %}
+  </div>
+</section>
+
+{% if posts %}
+<section class="section" id="blog">
+  <div class="wrap">
+    <div class="section-head" data-aos="fade-up">
+      <h2>Latest from our blog</h2>
+      <p>Practical advice on software and IT for growing businesses.</p>
+    </div>
+    <div class="work-grid">
+      {% for post in posts %}
+      <a class="work blog-card" href="{{ post.get_absolute_url }}" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
+        {% if post.cover_image %}<img src="{{ post.cover_image.url }}" alt="{{ post.title }}" loading="lazy">{% endif %}
+        <div class="work-body">
+          <div class="kind">{% if post.category %}{{ post.category }}, {% endif %}{{ post.published_at|date:"j M Y" }}</div>
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.excerpt }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    <p style="margin-top: 2rem;"><a class="btn btn-line" href="{% url 'blog:post_list' %}">Read all articles</a></p>
+  </div>
+</section>
+{% endif %}
+
+<section class="band" id="contact">
+  <div class="wrap" data-aos="fade-up">
+    <h2>Tell us what you need built or fixed.</h2>
+    <p>We reply within one working day with a clear next step.</p>
+    <div class="actions">
+      <a class="btn btn-amber" href="mailto:{{ CONTACT_EMAIL }}">Email us</a>
+      <a class="btn btn-outline" href="https://wa.me/{{ WHATSAPP_NUMBER }}">Chat on WhatsApp</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

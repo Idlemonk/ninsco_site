@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<article class="section legal">
+  <div class="wrap article">
+    <h1>{% block heading %}{% endblock %}</h1>
+    {% block body %}{% endblock %}
+    <p><a href="{% url 'home' %}">Back to home</a></p>
+  </div>
+</article>
+{% endblock %}

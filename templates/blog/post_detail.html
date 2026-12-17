@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }} | {{ SITE_NAME }}{% endblock %}
+{% block description %}{{ post.excerpt }}{% endblock %}
+{% block og_title %}{{ post.title }}{% endblock %}
+{% block og_description %}{{ post.excerpt }}{% endblock %}
+
+{% block content %}
+<article class="section">
+  <div class="wrap article">
+    <div class="kind">{{ post.category }}, {{ post.published_at|date:"j F Y" }}</div>
+    <h1>{{ post.title }}</h1>
+    {% if post.cover_image %}<img src="{{ post.cover_image.url }}" alt="{{ post.title }}">{% endif %}
+    <div class="article-body">{{ post.body|linebreaks }}</div>
+    <p><a class="btn btn-solid" href="/#contact">Need help with this? Talk to us</a></p>
+    <p><a href="{% url 'blog:post_list' %}">Back to all articles</a></p>
+  </div>
+</article>
+{% endblock %}

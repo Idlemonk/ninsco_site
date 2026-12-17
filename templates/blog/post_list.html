@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Blog | {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head" data-aos="fade-up">
+      <h1>Blog</h1>
+      <p>Practical advice on software and IT for growing businesses.</p>
+    </div>
+
+    {% if posts %}
+    <div class="work-grid">
+      {% for post in posts %}
+      <a class="work blog-card" href="{{ post.get_absolute_url }}" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
+        {% if post.cover_image %}
+          <img src="{{ post.cover_image.url }}" alt="{{ post.title }}" loading="lazy">
+        {% endif %}
+        <div class="work-body">
+          <div class="kind">
+            {% if post.category %}{{ post.category }}, {% endif %}{{ post.published_at|date:"j M Y" }}
+          </div>
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.excerpt }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty">No articles yet. Check back soon.</div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

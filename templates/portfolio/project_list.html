@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Our work | {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h1 class="page-title">Work we've delivered</h1>
+      <p>Real problems, real results.</p>
+    </div>
+
+    <nav class="filters" aria-label="Filter projects">
+      <a href="{% url 'project_list' %}" {% if not active %}aria-current="true"{% endif %}>All</a>
+      <a href="?type=software" {% if active == 'software' %}aria-current="true"{% endif %}>Software</a>
+      <a href="?type=it" {% if active == 'it' %}aria-current="true"{% endif %}>IT services</a>
+    </nav>
+
+    {% if projects %}
+    <div class="work-grid">
+      {% for p in projects %}
+      <a class="work" href="{{ p.get_absolute_url }}">
+        {% if p.cover_image %}<img src="{{ p.cover_image.url }}" alt="{{ p.title }}" loading="lazy">{% endif %}
+        <div class="work-body">
+          <div class="kind">{{ p.get_kind_display }}{% if p.client %}, {{ p.client }}{% endif %}</div>
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.summary }}</p>
+          {% if p.result %}<p class="result">{{ p.result }}</p>{% endif %}
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty">No projects in this category yet.</div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
