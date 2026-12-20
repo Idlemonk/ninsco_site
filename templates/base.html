@@ -19,8 +19,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <script src="{% static 'js/seasonal.js' %}" defer></script>
 </head>
 <body>
+  <div class="festive-bar">
+    <span data-greeting="xmas">❄ Merry Christmas and a Happy New Year from {{ SITE_NAME }} ❄</span>
+    <span data-greeting="newyear" hidden>❄ Happy New Year from {{ SITE_NAME }} ❄</span>
+  </div>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="{% url 'home' %}">{{ SITE_NAME }}</a>
@@ -33,6 +38,7 @@
         <a class="btn btn-solid" href="/#contact">Book a consultation</a>
       </nav>
     </div>
+    <div class="festive-lights" aria-hidden="true"></div>
   </header>
 
   <main>{% block content %}{% endblock %}</main>
